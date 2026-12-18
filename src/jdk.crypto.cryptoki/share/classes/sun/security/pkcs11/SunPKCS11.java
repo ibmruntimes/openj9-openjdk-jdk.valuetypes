@@ -1491,13 +1491,6 @@ public final class SunPKCS11 extends AuthProvider {
                 continue;
             }
 
-            if (brokenMechanisms.contains(longMech)) {
-                if (showInfo) {
-                    System.out.println("DISABLED due to known issue with NSS");
-                }
-                continue;
-            }
-
             // we do not know of mechs with the upper 32 bits set
             if (longMech >>> 32 != 0) {
                 if (showInfo) {
